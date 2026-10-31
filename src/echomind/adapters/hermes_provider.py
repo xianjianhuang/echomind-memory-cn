@@ -31,12 +31,14 @@ except ImportError:
         def get_tool_schemas(self): ...
 
 # Ensure core module is importable
-_skill_dir = os.path.dirname(os.path.abspath(__file__))
-_pkg_dir = os.path.dirname(_skill_dir)
-if _pkg_dir not in sys.path:
-    sys.path.insert(0, _pkg_dir)
+_skill_dir = os.path.dirname(os.path.abspath(__file__))   # .../echomind/adapters
+_pkg_dir = os.path.dirname(_skill_dir)                     # .../echomind
+_root = os.path.dirname(_pkg_dir)                          # src/ —— 让 `import echomind` 可解析
+for _p in (_root, _pkg_dir):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
-from core.memory_agent import MainMemoryAgent
+from echomind.core.memory_agent import MainMemoryAgent
 
 logger = logging.getLogger("EchomindProvider")
 
@@ -384,7 +386,7 @@ class EchomindMemoryProvider(MemoryProvider):
         """If store Count reaches threshold, auto-invoke LLM perform reflection"""
         if not self._agent:
             return
-        from core.config_manager import get_config_manager
+        from echomind.core.config_manager import get_config_manager
         cfg = get_config_manager().get_section("reflection")
         batch_size = cfg.get("batch_size", 8)
         if isinstance(batch_size, (list, tuple)):
@@ -512,7 +514,7 @@ _llm_client = None
 def _get_llm_client():
     global _llm_client
     if _llm_client is None:
-        from core.llm_client import get_llm_client
+        from echomind.core.llm_client import get_llm_client
         _llm_client = get_llm_client()
     return _llm_client
 

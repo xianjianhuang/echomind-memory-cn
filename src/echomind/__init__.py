@@ -9,20 +9,22 @@ import os, sys
 # with spec_from_file_location — Python has no package context, so relative
 # imports fail.  Add plugin dir to sys.path so absolute imports work.
 _plugin_dir = os.path.dirname(os.path.abspath(__file__))
-if _plugin_dir not in sys.path:
-    sys.path.insert(0, _plugin_dir)
+_pkg_root = os.path.dirname(_plugin_dir)   # 父目录：让 `import echomind` 可解析
+for _p in (_pkg_root, _plugin_dir):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
-from core._reflective_version import get_echomind_version
+from echomind.core._reflective_version import get_echomind_version
 
 __version__ = get_echomind_version()
 
-from adapters.hermes_provider import EchomindMemoryProvider
+from echomind.adapters.hermes_provider import EchomindMemoryProvider
 
 __all__ = ["EchomindMemoryProvider", "__version__"]
 
 # ── Startup confirmation (user-visible, for Hermes plugin load) ──
 try:
-    from core.storage.sqlite_store import SqliteStore
+    from echomind.core.storage.sqlite_store import SqliteStore
     db = SqliteStore()
     db.connect()
     db.ensure_tables()

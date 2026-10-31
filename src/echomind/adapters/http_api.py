@@ -14,9 +14,9 @@ from pydantic import BaseModel
 import logging
 import uvicorn
 
-from core.memory_agent import MainMemoryAgent
-from core._reflective_version import get_echomind_version
-from core.config_manager import get_config_manager
+from echomind.core.memory_agent import MainMemoryAgent
+from echomind.core._reflective_version import get_echomind_version
+from echomind.core.config_manager import get_config_manager
 
 # ── Init ──
 memory_agent = MainMemoryAgent()

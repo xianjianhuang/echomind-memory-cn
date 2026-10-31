@@ -38,7 +38,7 @@ find "$PLUGIN_DIR" -name "*.pyc" -delete 2>/dev/null || true
 mkdir -p "$CONFIG_DIR"
 if [ ! -f "$CONFIG_DIR/echomind_config.yaml" ]; then
     echo "  [3/4] Creating default config..."
-    cp "$INSTALL_DIR/echomind_config.yaml" "$CONFIG_DIR/" 2>/dev/null || true
+    cp "$INSTALL_DIR/src/echomind/echomind_config.yaml" "$CONFIG_DIR/" 2>/dev/null || true
 fi
 
 # 4. 注册开机自启（HTTP 服务，可选）
@@ -59,7 +59,7 @@ After=network.target
 
 [Service]
 Type=simple
-ExecStart=$_PYTHON $PLUGIN_DIR/main.py
+ExecStart=$_PYTHON $PLUGIN_DIR/src/echomind/main.py
 WorkingDirectory=$PLUGIN_DIR
 Restart=on-failure
 RestartSec=10
@@ -88,7 +88,7 @@ elif [[ "$(uname)" == "Darwin" ]]; then
     <key>ProgramArguments</key>
     <array>
         <string>$_PYTHON</string>
-        <string>$PLUGIN_DIR/main.py</string>
+        <string>$PLUGIN_DIR/src/echomind/main.py</string>
     </array>
     <key>WorkingDirectory</key>
     <string>$PLUGIN_DIR</string>
@@ -108,7 +108,7 @@ EOF
 
 else
     echo "    Auto-start not configured (unsupported platform)"
-    echo "    Manually: python $PLUGIN_DIR/main.py"
+    echo "    Manually: python $PLUGIN_DIR/src/echomind/main.py"
 fi
 
 else

@@ -3,7 +3,7 @@ version: "1.1.5"
 description: "A persistent memory system that lets your AI remember user preferences, tasks, knowledge, and self-learned experiences. Supports OpenClaw, Hermes, Claude Code, and OpenCode ecosystems."
 author: "jasonatgit"
 license: MIT
-entry: main.py
+entry: src/echomind/main.py
 category: memory
 tags:
   - ai-memory

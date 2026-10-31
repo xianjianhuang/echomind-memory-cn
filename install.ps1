@@ -31,7 +31,7 @@ Copy-Item -Path "$SKILL_DIR\*" -Destination $PLUGIN_DIR -Recurse -Force
 New-Item -ItemType Directory -Force -Path $CONFIG_DIR | Out-Null
 if (-not (Test-Path "$CONFIG_DIR\echomind_config.yaml")) {
     Write-Host "  [2/4] Creating default config..."
-    Copy-Item -Path "$PLUGIN_DIR\echomind_config.yaml" -Destination "$CONFIG_DIR\" -ErrorAction SilentlyContinue
+    Copy-Item -Path "$PLUGIN_DIR\src\echomind\echomind_config.yaml" -Destination "$CONFIG_DIR\" -ErrorAction SilentlyContinue
 }
 
 # 3. 验证
@@ -57,7 +57,7 @@ if ($env:ECHOMIND_HTTP_SERVICE -eq "1") {
     # 创建 VBS 无窗口启动器
 @"
 Set ws = CreateObject("WScript.Shell")
-ws.Run "$python $PLUGIN_DIR\main.py", 0, False
+ws.Run "$python $PLUGIN_DIR\src\echomind\main.py", 0, False
 "@ | Out-File -FilePath $VBS_PATH -Encoding ASCII
 
     # 注册到 Run 注册表（持久生效，不受快捷方式删除影响）
@@ -84,7 +84,7 @@ Write-Host "  Done!"
 Write-Host ""
 if ($env:ECHOMIND_HTTP_SERVICE -eq "1") {
     Write-Host "  HTTP API: http://localhost:8005"
-    Write-Host "  Restart to verify auto-start, or run now: python $PLUGIN_DIR\main.py"
+    Write-Host "  Restart to verify auto-start, or run now: python $PLUGIN_DIR\src\echomind\main.py"
 } else {
     Write-Host "  Hermes plugin runs in-process — ready to use"
     Write-Host "  To enable HTTP service: `$env:ECHOMIND_HTTP_SERVICE=1; .\install.ps1"

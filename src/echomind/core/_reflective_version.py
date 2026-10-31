@@ -13,7 +13,7 @@ def get_echomind_version() -> str:
 def _engine_available() -> bool:
     try:
         import importlib
-        mod = importlib.import_module("core._reflective_core")
+        mod = importlib.import_module("echomind.core._reflective_core")
         return mod is not None
     except (ImportError, ModuleNotFoundError):
         return False
